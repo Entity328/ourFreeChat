@@ -1,0 +1,14 @@
+{
+  "name": "plain-chatroom",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "零前端框架、零运行时依赖的在线聊天室，密码使用 scrypt 加盐哈希存储。",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}

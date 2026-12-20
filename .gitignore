@@ -1,0 +1,8 @@
+node_modules/
+data/
+*.db
+*.db-shm
+*.db-wal
+*.key
+# PHP 重写版在独立的 php-mysql 分支，不出现在 main 分支。
+php-mysql-rewrite/

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>登录 · 在线聊天室</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="panel">
+    <h1>登录聊天室</h1>
+    <p id="auth-error" class="error" role="alert" aria-live="polite"></p>
+
+    <form id="auth-form" data-mode="login" data-endpoint="/api/login">
+      <label for="username">用户名</label>
+      <input
+        id="username"
+        name="username"
+        type="text"
+        autocomplete="username"
+        required
+        minlength="2"
+        maxlength="20"
+        autofocus
+      >
+
+      <label for="password">密码</label>
+      <input
+        id="password"
+        name="password"
+        type="password"
+        autocomplete="current-password"
+        required
+        minlength="8"
+        maxlength="128"
+      >
+
+      <button type="submit">登录</button>
+    </form>
+
+    <p>还没有账号？<a href="/register">去注册</a></p>
+    <noscript><p class="error">登录需要启用 JavaScript。</p></noscript>
+  </main>
+  <script src="/auth.js" defer></script>
+</body>
+</html>

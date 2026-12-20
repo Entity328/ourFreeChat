@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>管理后台 · 在线聊天室</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="chat-top">
+    <div>
+      <h1>管理后台</h1>
+      <p class="hint">当前管理员：<strong id="admin-name">…</strong></p>
+    </div>
+    <div class="chat-actions">
+      <a class="button-link" href="/chat">返回聊天室</a>
+      <button id="logout-button" type="button">退出登录</button>
+    </div>
+  </header>
+
+  <main>
+    <p id="admin-error" class="error" role="alert" aria-live="polite"></p>
+    <p id="admin-notice" class="notice" role="status" aria-live="polite"></p>
+
+    <section aria-labelledby="stats-title">
+      <h2 id="stats-title">概览</h2>
+      <p class="hint">
+        用户 <strong id="stat-users">0</strong> 人 ·
+        消息 <strong id="stat-messages">0</strong> 条 ·
+        图片 <strong id="stat-images">0</strong> 张 ·
+        聊天记录加密 <strong id="stat-crypto">…</strong>
+      </p>
+    </section>
+
+    <section aria-labelledby="ip-title">
+      <h2 id="ip-title">IP 封禁</h2>
+      <form id="ip-ban-form">
+        <label for="ip-input">IP 地址</label>
+        <input
+          id="ip-input"
+          name="ip"
+          type="text"
+          required
+          maxlength="64"
+          placeholder="例如 203.0.113.7 或 2001:db8::1"
+        >
+        <p class="hint">IPv6 按 /64 网段生效。</p>
+
+        <label for="ip-reason">理由（可选）</label>
+        <input id="ip-reason" name="reason" type="text" maxlength="200">
+
+        <button type="submit">封禁该 IP</button>
+      </form>
+
+      <table class="admin-table">
+        <thead>
+          <tr><th>IP</th><th>理由</th><th>封禁时间</th><th>操作</th></tr>
+        </thead>
+        <tbody id="ip-ban-rows"></tbody>
+      </table>
+      <p id="ip-empty" class="hint">当前没有 IP 被封禁。</p>
+    </section>
+
+    <section aria-labelledby="users-title">
+      <h2 id="users-title">账号管理</h2>
+      <p class="hint">封禁会立即让该账号的会话失效；禁言只限制发送消息和图片。</p>
+      <table class="admin-table">
+        <thead>
+          <tr><th>ID</th><th>用户名</th><th>角色</th><th>状态</th><th>操作</th></tr>
+        </thead>
+        <tbody id="user-rows"></tbody>
+      </table>
+    </section>
+
+    <section aria-labelledby="clear-title">
+      <h2 id="clear-title">清空聊天记录</h2>
+      <p class="warning">
+        会删除全部消息与图片，并销毁聊天记录的加密密钥，使残留密文永久无法解密。
+        不做任何磁盘覆盖。账号、会话和封禁记录会保留。
+        密钥只会在重启服务时重新生成，因此在重启前无法发送新消息。此操作不可撤销。
+      </p>
+      <label for="clear-confirm">输入 CLEAR 以确认</label>
+      <input id="clear-confirm" type="text" autocomplete="off" spellcheck="false">
+      <button id="clear-button" type="button">清空聊天记录</button>
+      <p id="clear-result" class="hint"></p>
+    </section>
+  </main>
+
+  <script src="/admin.js" defer></script>
+</body>
+</html>
