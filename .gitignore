@@ -1,0 +1,8 @@
+# 运行时生成的数据与密钥文件。
+data/
+*.key
+*.db
+*.db-shm
+*.db-wal
+# PHP 版不需要 node_modules。
+node_modules/

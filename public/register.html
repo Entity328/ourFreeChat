@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>注册 · 在线聊天室</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="panel">
+    <h1>注册账号</h1>
+    <p id="auth-error" class="error" role="alert" aria-live="polite"></p>
+
+    <form id="auth-form" data-mode="register" data-endpoint="/api/register">
+      <label for="username">用户名</label>
+      <input
+        id="username"
+        name="username"
+        type="text"
+        autocomplete="username"
+        required
+        minlength="2"
+        maxlength="20"
+        autofocus
+      >
+      <p class="hint">2–20 个字符，只能包含文字、数字、下划线或短横线。</p>
+
+      <label for="password">密码</label>
+      <input
+        id="password"
+        name="password"
+        type="password"
+        autocomplete="new-password"
+        required
+        minlength="8"
+        maxlength="128"
+      >
+      <p class="hint">8–128 个字符。</p>
+
+      <label for="confirm-password">确认密码</label>
+      <input
+        id="confirm-password"
+        type="password"
+        autocomplete="new-password"
+        required
+        minlength="8"
+        maxlength="128"
+      >
+
+      <button type="submit">注册并进入</button>
+    </form>
+
+    <p>已有账号？<a href="/login">去登录</a></p>
+    <noscript><p class="error">注册需要启用 JavaScript。</p></noscript>
+  </main>
+  <script src="/auth.js" defer></script>
+</body>
+</html>
